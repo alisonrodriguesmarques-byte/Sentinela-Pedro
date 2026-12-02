@@ -1,0 +1,205 @@
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #eaf6fb;
+    color: #111;
+    margin: 0;
+}
+
+
+/* =========================
+   CONTAINER
+========================= */
+
+.container {
+    width: 90%;
+    max-width: 900px;
+    margin: 20px auto;
+
+    background: #ffffff;
+
+    padding: 20px;
+
+    border-radius: 14px;
+
+    border: 2px solid #b8dfed;
+
+    box-shadow: 0 5px 20px rgba(35, 110, 140, 0.15);
+}
+
+
+/* =========================
+   CAMPOS
+========================= */
+
+input,
+select,
+textarea,
+button {
+    width: 100%;
+
+    padding: 12px;
+
+    margin-top: 10px;
+
+    border-radius: 8px;
+
+    border: 1px solid #b8dce8;
+
+    font-size: 16px;
+
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+
+    border-color: #087ca8;
+
+    box-shadow: 0 0 0 2px #087ca822;
+}
+
+
+textarea {
+    min-height: 100px;
+
+    resize: none;
+}
+
+
+/* =========================
+   BOTÃO
+========================= */
+
+button {
+    background: #087ca8;
+
+    color: #ffffff;
+
+    border: none;
+
+    cursor: pointer;
+
+    font-weight: bold;
+
+    transition: 0.2s;
+}
+
+
+button:hover {
+    background: #075b7a;
+}
+
+
+button:active {
+    transform: scale(0.98);
+}
+
+
+/* =========================
+   CARDS
+========================= */
+
+.card {
+    border: 2px solid #c8e5ef;
+
+    padding: 15px;
+
+    margin: 15px 0;
+
+    border-radius: 10px;
+
+    background: #ffffff;
+
+    box-shadow: 0 2px 8px rgba(35, 110, 140, 0.10);
+}
+
+
+/* =========================
+   STATUS VERDE
+========================= */
+
+.verde {
+    background: #27ae60;
+
+    color: #ffffff;
+
+    padding: 5px 10px;
+
+    border-radius: 6px;
+
+    font-weight: bold;
+}
+
+
+/* =========================
+   STATUS AMARELO
+========================= */
+
+.amarelo {
+    background: #f1c40f;
+
+    color: #111111;
+
+    padding: 5px 10px;
+
+    border-radius: 6px;
+
+    font-weight: bold;
+}
+
+
+/* =========================
+   STATUS VERMELHO
+========================= */
+
+.vermelho {
+    background: #e74c3c;
+
+    color: #ffffff;
+
+    padding: 5px 10px;
+
+    border-radius: 6px;
+
+    font-weight: bold;
+}
+
+
+/* =========================
+   LOGO
+========================= */
+
+.logo img {
+    width: 90px;
+
+    display: block;
+
+    margin: 0 auto;
+}
+
+
+/* =========================
+   TÍTULOS
+========================= */
+
+h1,
+h2,
+h3 {
+    color: #175c78;
+}
+
+
+/* =========================
+   LINHAS / SEPARADORES
+========================= */
+
+hr {
+    border: none;
+
+    border-top: 1px solid #c8e5ef;
+
+    margin: 20px 0;
+}

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-family: Arial, Helvetica, sans-serif;
+
+    background: #eaf6fb;
+}
+
+
+/* =========================
+   CONTAINER LOGIN
+========================= */
+
+.container {
+    width: 90%;
+    max-width: 420px;
+
+    background: #ffffff;
+
+    padding: 40px 35px;
+
+    border-radius: 20px;
+
+    border: 2px solid #b8dfed;
+
+    box-shadow: 0 10px 30px rgba(35, 110, 140, 0.18);
+}
+
+
+/* =========================
+   LOGO
+========================= */
+
+.logo {
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+
+    margin-bottom: 35px;
+}
+
+.logo img {
+    width: 180px;
+    max-width: 100%;
+
+    display: block;
+
+    object-fit: contain;
+}
+
+
+/* =========================
+   FORMULÁRIO
+========================= */
+
+.form-login {
+    width: 100%;
+}
+
+input {
+    width: 100%;
+
+    padding: 14px 16px;
+
+    margin-bottom: 15px;
+
+    border-radius: 10px;
+
+    border: 1px solid #b8dce8;
+
+    font-size: 16px;
+
+    transition: 0.2s;
+}
+
+
+input:focus {
+    outline: none;
+
+    border-color: #087ca8;
+
+    box-shadow: 0 0 0 3px rgba(8, 124, 168, 0.12);
+}
+
+
+/* =========================
+   BOTÃO
+========================= */
+
+button {
+    width: 100%;
+
+    padding: 14px;
+
+    margin-top: 5px;
+
+    border: none;
+
+    border-radius: 10px;
+
+    background: #087ca8;
+
+    color: #ffffff;
+
+    font-size: 16px;
+
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #075b7a;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 12px rgba(8, 124, 168, 0.25);
+}
+
+button:active {
+    transform: scale(0.98);
+}</style>
+
+    <title>Login</title>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <div class="logo">
+            <img 
+                src="ChatGPT Image 21 de ago. de 2026, 10_58_36.png" 
+                alt="Logo do Hospital"
+            >
+        </div>
+
+        <div class="form-login">
+            <input 
+                id="usuario" 
+                type="text"
+                placeholder="Usuário"
+            >
+
+            <input 
+                id="senha" 
+                type="password" 
+                placeholder="Senha"
+            >
+
+            <button onclick="login()">
+                Entrar
+            </button>
+        </div>
+
+    </div>
+
+
+    <script>
+        function login() {
+
+            fetch("http://localhost:3000/login", {
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+                    usuario: usuario.value,
+                    senha: senha.value
+                })
+            })
+
+            .then(r => r.json())
+
+            .then(data => {
+
+                if (data.tipo === "triagem") {
+                    location.href = "triagem.html";
+                }
+
+                if (data.tipo === "medico") {
+                    location.href = "medico.html";
+                }
+
+                if (data.tipo === "atendimento") {
+                    location.href = "atendimento.html";
+                }
+
+            })
+
+            .catch(() => {
+                alert("Erro ao conectar com o servidor.");
+            });
+            
+        }
+        window.addEventListener("keydown", function(e) {
+  if (e.ctrlKey && e.altKey && (e.key === "a" || e.key === "A")) {
+    e.preventDefault();
+    window.location.href = "admin.html";
+  }
+});
+    </script>
+
+</body>
+</html>

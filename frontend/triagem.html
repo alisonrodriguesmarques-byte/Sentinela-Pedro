@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Triagem</title>
+
+<link rel="stylesheet" href="css/style.css">
+
+<style>
+.pacientes-fila {
+    background:#f5f5f5;
+    padding:15px;
+    border-radius:8px;
+    margin-bottom:20px;
+}
+
+.fila {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:white;
+    padding:10px;
+    margin:8px 0;
+    border:1px solid #ccc;
+    border-radius:6px;
+}
+
+.btn {
+    border:0;
+    padding:8px 12px;
+    border-radius:5px;
+    color:white;
+    cursor:pointer;
+    margin-left:5px;
+}
+
+.azul { background:#007bff; }
+.verde-btn { background:#02e202; }
+
+#resultado {
+    margin:15px 0;
+    padding:12px;
+    font-weight:bold;
+    border-radius:6px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>🏥 Triagem Hospitalar</h2>
+
+<button class="btn azul"
+onclick="window.open('tv.html','_blank')">
+📺 Abrir TV
+</button>
+
+<div class="pacientes-fila">
+
+<h3>Pacientes aguardando triagem</h3>
+
+<div id="fila-pacientes">Carregando...</div>
+
+<button onclick="carregarPacientes()">
+🔄 Atualizar
+</button>
+
+</div>
+
+<div class="form-grid">
+
+<input id="nome" placeholder="Nome completo *">
+<input id="idade" type="number" placeholder="Idade">
+
+<select id="sexo">
+<option value="">Sexo</option>
+<option>Feminino</option>
+<option>Masculino</option>
+<option>Outro</option>
+</select>
+
+<input id="peso" type="number" step=".1" placeholder="Peso kg">
+<input id="altura" type="number" step=".01" placeholder="Altura m">
+<input id="temp" type="number" step=".1" placeholder="Temperatura °C">
+
+<input id="pressao" placeholder="Pressão 120/80">
+<input id="frequencia" type="number" placeholder="Frequência cardíaca">
+<input id="saturacao" type="number" placeholder="Saturação O₂ %">
+
+<select id="sintoma" class="full">
+<option value="">Sintoma principal *</option>
+<option value="dor">Dor</option>
+<option value="dor_abdominal">Dor abdominal</option>
+<option value="dor_peito">Dor no peito</option>
+<option value="dor_cabeca">Dor de cabeça</option>
+<option value="tosse">Tosse</option>
+<option value="febre">Febre</option>
+<option value="vomito">Vômito</option>
+<option value="diarreia">Diarreia</option>
+<option value="tontura">Tontura</option>
+<option value="desmaio">Desmaio</option>
+<option value="fraqueza">Fraqueza</option>
+<option value="falta_ar_moderada">Falta de ar</option>
+<option value="falta_ar_grave">Falta de ar intensa</option>
+<option value="confusao">Confusão</option>
+<option value="convulsao">Convulsão</option>
+<option value="hemorragia">Hemorragia</option>
+<option value="infarto">Suspeita de infarto</option>
+<option value="avc">Suspeita de AVC</option>
+<option value="outro">Outro</option>
+</select>
+
+<input id="alergia" class="full" placeholder="Alergias">
+<input id="medicamentos" class="full" placeholder="Medicamentos">
+<input id="doencas" class="full" placeholder="Doenças / condições">
+
+<textarea id="observacao" class="full"
+placeholder="Observações"></textarea>
+
+</div>
+
+<div id="resultado"></div>
+
+<button onclick="salvar()">Salvar Triagem</button>
+
+</div>
+
+<script>
+
+let pacienteSelecionado = null;
+
+function carregarPacientes() {
+
+    fetch("/pacientes")
+    .then(r => r.json())
+    .then(pacientes => {
+
+        const fila = pacientes.filter(
+            p => p.status === "triagem"
+        );
+
+        const div = document.getElementById(
+            "fila-pacientes"
+        );
+
+        if (!fila.length) {
+            div.innerHTML =
+                "<p>Nenhum paciente aguardando.</p>";
+            return;
+        }
+
+        div.innerHTML = "";
+
+        fila.forEach(p => {
+
+            const item = document.createElement("div");
+            item.className = "fila";
+
+            item.innerHTML = `
+                <div>
+                    <strong>${p.nome}</strong><br>
+                    <small>CPF: ${p.cpf || "-"}</small>
+                </div>
+
+                <div>
+                    <button class="btn azul"
+                    onclick='selecionar(${JSON.stringify(p)})'>
+                    Selecionar
+                    </button>
+
+                    <button class="btn verde-btn"
+                    onclick='chamarTV(${JSON.stringify(p)})'>
+                    📺 TV
+                    </button>
+                </div>
+            `;
+
+            div.appendChild(item);
+        });
+    })
+    .catch(() => {
+        document.getElementById("fila-pacientes").innerHTML =
+            "<p style='color:red'>Erro ao carregar pacientes.</p>";
+    });
+}
+
+function selecionar(p) {
+
+    pacienteSelecionado = p;
+
+    document.getElementById("nome").value = p.nome || "";
+
+    alert("Paciente selecionado: " + p.nome);
+}
+
+function chamarTV(p) {
+
+    fetch("/tv/chamar", {
+        method:"POST",
+        headers:{
+            "Content-Type":"application/json"
+        },
+        body:JSON.stringify({
+            localTipo:"GUICHÊ",
+            localNumero:"01",
+            paciente:p.nome
+        })
+    })
+    .then(r => r.json())
+    .then(() => {
+        alert("📺 " + p.nome + " chamado no guichê 01!");
+    })
+    .catch(() => {
+        alert("Erro ao chamar paciente.");
+    });
+}
+
+function risco(sintoma,temp) {
+
+    if (
+        temp >= 39 ||
+        ["infarto","avc","convulsao",
+         "hemorragia","falta_ar_grave"].includes(sintoma)
+    )
+        return "vermelho";
+
+    if (
+        temp >= 38 ||
+        ["febre","vomito","diarreia",
+         "falta_ar_moderada"].includes(sintoma)
+    )
+        return "amarelo";
+
+    return "verde";
+}
+
+function salvar() {
+
+    const nome = document.getElementById("nome").value.trim();
+    const sintoma = document.getElementById("sintoma").value;
+    const temp = Number(document.getElementById("temp").value);
+
+    if (!nome)
+        return alert("Informe o nome.");
+
+    if (!sintoma)
+        return alert("Selecione o sintoma.");
+
+    const dados = {
+        pacienteId: pacienteSelecionado?.id || null,
+        nome,
+        idade: document.getElementById("idade").value,
+        sexo: document.getElementById("sexo").value,
+        peso: document.getElementById("peso").value,
+        altura: document.getElementById("altura").value,
+        sintoma,
+        temperatura:temp,
+        pressao:document.getElementById("pressao").value,
+        frequencia:document.getElementById("frequencia").value,
+        saturacao:document.getElementById("saturacao").value,
+        alergia:document.getElementById("alergia").value,
+        medicamentos:document.getElementById("medicamentos").value,
+        doencas:document.getElementById("doencas").value,
+        observacao:document.getElementById("observacao").value,
+        risco:risco(sintoma,temp)
+    };
+
+    fetch("/triagem", {
+        method:"POST",
+        headers:{
+            "Content-Type":"application/json"
+        },
+        body:JSON.stringify(dados)
+    })
+    .then(r => r.json())
+    .then(data => {
+
+        document.getElementById("resultado").innerText =
+            "Classificação: " + data.risco.toUpperCase();
+
+        pacienteSelecionado = null;
+
+        document.querySelectorAll(
+            "input,textarea"
+        ).forEach(e => e.value = "");
+
+        document.getElementById("sexo").value = "";
+        document.getElementById("sintoma").value = "";
+
+        carregarPacientes();
+
+        alert("✅ Triagem salva!");
+    })
+    .catch(() => alert("❌ Erro ao salvar."));
+}
+
+carregarPacientes();
+
+setInterval(carregarPacientes,5000);
+
+</script>
+
+</body>
+</html>
