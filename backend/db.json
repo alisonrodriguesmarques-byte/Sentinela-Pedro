@@ -1,544 +1,163 @@
 {
   "usuarios": [
     {
-      "usuario": "triagem",
+      "usuario": "admin",
       "senha": "123",
-      "tipo": "triagem"
-    },
-    {
-      "usuario": "medico",
-      "senha": "123",
-      "tipo": "medico"
+      "tipo": "admin",
+      "nome": "Administrador do Sistema"
     },
     {
       "usuario": "atendimento",
       "senha": "123",
-      "tipo": "atendimento"
+      "tipo": "atendimento",
+      "nome": "Recepção / Atendimento"
     },
     {
-      "id": 1793200001843,
-      "usuario": "pedro",
+      "usuario": "triagem",
       "senha": "123",
-      "tipo": "triagem"
+      "tipo": "triagem",
+      "nome": "Enfermagem Triagem"
     },
     {
-      "id": 1793791024859,
-      "usuario": "pedro2",
+      "usuario": "medico",
       "senha": "123",
-      "tipo": "atendimento"
+      "tipo": "medico",
+      "nome": "Dr(a). Clínico Geral"
+    },
+    {
+      "usuario": "farmacia",
+      "senha": "123",
+      "tipo": "medicacoes",
+      "nome": "Farmácia / Medicações"
+    },
+    {
+      "id": 1792454917038,
+      "usuario": "tesste",
+      "senha": "teste",
+      "tipo": "medico",
+      "nome": "teste",
+      "createdAt": "2026-10-20T00:08:37.038Z"
+    },
+    {
+      "id": 1792457647930,
+      "usuario": "teste",
+      "senha": "teste",
+      "tipo": "atendimento",
+      "nome": "teste",
+      "createdAt": "2026-10-20T00:54:07.930Z"
+    },
+    {
+      "id": 1792588212765,
+      "usuario": "teste2",
+      "senha": "teste",
+      "tipo": "triagem",
+      "nome": "teste2",
+      "createdAt": "2026-10-21T13:10:12.765Z"
+    },
+    {
+      "id": 1792595569206,
+      "usuario": "yan",
+      "senha": "123",
+      "tipo": "triagem",
+      "nome": "yan",
+      "createdAt": "2026-10-21T15:12:49.206Z"
+    },
+    {
+      "id": 1792596083012,
+      "usuario": "hugo",
+      "senha": "123",
+      "tipo": "medico",
+      "nome": "hugo",
+      "createdAt": "2026-10-21T15:21:23.012Z"
     }
   ],
   "pacientes": [
     {
-      "id": 1776857728699,
-      "nome": "",
-      "cpf": "",
+      "id": 1700000000001,
+      "nome": "Carlos Eduardo Santos",
+      "cpf": "123.456.789-00",
       "tipo": "Particular",
       "status": "triagem",
-      "createdAt": "2026-04-22T11:35:28.699Z"
+      "createdAt": "2026-08-13T19:00:00.000Z"
     },
     {
-      "id": 1776865888237,
-      "nome": "jesus",
-      "cpf": "0000000000000",
-      "tipo": "Particular",
-      "status": "triagem",
-      "createdAt": "2026-04-22T13:51:28.237Z"
-    },
-    {
-      "id": 1776868888454,
-      "nome": "kinder ovo ",
-      "cpf": "6546468844",
-      "tipo": "Particular",
-      "status": "triagem",
-      "createdAt": "2026-04-22T14:41:28.454Z"
-    },
-    {
-      "id": 1776871886695,
-      "nome": "enzo",
-      "cpf": "545343554",
-      "tipo": "Particular",
-      "status": "triagem",
-      "createdAt": "2026-04-22T15:31:26.695Z"
-    },
-    {
-      "id": 1777895890000,
-      "nome": "teste08",
-      "cpf": "rgregregergerg",
+      "id": 1700000000002,
+      "nome": "Ana Maria Silva",
+      "cpf": "987.654.321-11",
       "tipo": "Convenio",
       "status": "triagem",
-      "createdAt": "2026-05-04T11:58:10.000Z"
-    },
-    {
-      "id": 1777895903949,
-      "nome": "teste08",
-      "cpf": "45345435434353",
-      "tipo": "Particular",
-      "status": "triagem",
-      "createdAt": "2026-05-04T11:58:23.949Z"
-    },
-    {
-      "id": 1778767273416,
-      "nome": "yan",
-      "cpf": "53434449.9.449",
-      "tipo": "Particular",
-      "status": "triagem",
-      "createdAt": "2026-05-14T14:01:13.416Z"
-    },
-    {
-      "id": 1778768219883,
-      "nome": "test50",
-      "cpf": "3253545235",
-      "tipo": "Particular",
-      "status": "triagem",
-      "createdAt": "2026-05-14T14:16:59.883Z"
-    },
-    {
-      "id": 1778843781579,
-      "nome": "adriana",
-      "cpf": "45455435",
-      "tipo": "Particular",
-      "status": "triagem",
-      "createdAt": "2026-05-15T11:16:21.579Z"
-    },
-    {
-      "id": 1786717700256,
-      "nome": "pedro",
-      "cpf": "10712766111",
-      "tipo": "Particular",
-      "status": "triagem",
-      "createdAt": "2026-08-14T14:28:20.256Z"
+      "createdAt": "2026-08-13T19:05:00.000Z"
     }
   ],
   "triagens": [
     {
-      "id": 1776170673545,
-      "nome": "test",
-      "sintomas": "teste",
-      "temp": "test",
-      "risco": "verde",
-      "alergia": "teste"
-    },
-    {
-      "id": 1776857490380,
-      "nome": "teste",
-      "sintomas": "",
-      "temp": "",
+      "id": 1700000000101,
+      "nome": "Ana Maria Silva",
+      "sintoma": "febre",
+      "temperatura": 39.5,
+      "alergia": "Dipirona",
+      "observacao": "Paciente refere dor de cabeça intensa e febre alta há 2 dias.",
       "risco": "vermelho",
-      "alergia": "",
-      "status": "aguardando_medico"
+      "status": "aguardando_medico",
+      "createdAt": "2026-08-13T19:10:00.000Z"
     },
     {
-      "id": 1776857571101,
-      "nome": "Emily",
-      "sintomas": "dor no olho",
-      "temp": "39",
-      "risco": "vermelho",
-      "alergia": "pipiro",
-      "status": "aguardando_medico"
-    },
-    {
-      "id": 1776865942693,
-      "nome": "jesus",
-      "sintomas": "dor no olho grego",
-      "temp": "40",
-      "risco": "vermelho",
-      "alergia": "mulher ",
-      "status": "aguardando_medico"
-    },
-    {
-      "id": 1776868937414,
-      "nome": "kinder ovo ",
-      "sintomas": "dor no olho grego ",
-      "temp": "44",
-      "risco": "vermelho",
-      "alergia": "mulher",
-      "status": "aguardando_medico"
-    },
-    {
-      "id": 1776871956701,
-      "nome": "ENZO",
-      "sintomas": "DOR NO OLHO GREGO",
-      "temp": "48",
-      "risco": "vermelho",
-      "alergia": "MULHER",
-      "status": "aguardando_medico"
-    },
-    {
-      "id": 1777895934510,
-      "nome": "teste08",
-      "sintomas": "dor",
-      "temp": "50",
-      "risco": "vermelho",
-      "alergia": "mulhrter",
-      "status": "aguardando_medico"
-    },
-    {
-      "id": 1778595086172,
-      "nome": "testee444",
-      "sintomas": "teste",
-      "temp": "90",
-      "risco": "verde",
-      "alergia": "teste",
-      "status": "aguardando_medico"
-    },
-    {
-      "id": 1778595396331,
-      "nome": "teste",
-      "sintoma": "crise_ansiedade",
-      "temperatura": 39,
-      "alergia": "dorflex",
-      "risco": "vermelho",
-      "status": "aguardando_medico"
-    },
-    {
-      "id": 1778595502464,
-      "nome": "teste",
+      "id": 1700000000102,
+      "nome": "João Pedro Souza",
       "sintoma": "dor_leve",
-      "temperatura": 37,
-      "alergia": "nao",
-      "risco": "amarelo",
-      "status": "aguardando_medico"
-    },
-    {
-      "id": 1778596152632,
-      "nome": "teste08",
-      "sintoma": "resfriado",
-      "temperatura": 40,
-      "alergia": "nao",
-      "observacao": "teste",
-      "risco": "vermelho",
-      "status": "aguardando_medico",
-      "createdAt": "2026-05-12T14:29:12.632Z"
-    },
-    {
-      "id": 1778674614881,
-      "nome": "teste",
-      "sintoma": "avc",
-      "temperatura": 38,
-      "alergia": "nao",
-      "observacao": "awrwarwara",
-      "risco": "amarelo",
-      "status": "aguardando_medico",
-      "createdAt": "2026-05-13T12:16:54.881Z"
-    },
-    {
-      "id": 1778767334260,
-      "nome": "yan",
-      "sintoma": "hemorragia",
-      "temperatura": 37,
-      "alergia": "dipirona",
-      "observacao": "nenhuma ",
-      "risco": "vermelho",
-      "status": "aguardando_medico",
-      "createdAt": "2026-05-14T14:02:14.260Z"
-    },
-    {
-      "id": 1778768250255,
-      "nome": "teste8",
-      "sintoma": "infarto",
-      "temperatura": 37,
-      "alergia": "nao ",
-      "observacao": "teste",
-      "risco": "vermelho",
-      "status": "aguardando_medico",
-      "createdAt": "2026-05-14T14:17:30.255Z"
-    },
-    {
-      "id": 1778843835856,
-      "nome": "adriana ",
-      "sintoma": "hemorragia",
-      "temperatura": 37,
-      "alergia": "dipirona",
-      "observacao": "",
-      "risco": "vermelho",
-      "status": "aguardando_medico",
-      "createdAt": "2026-05-15T11:17:15.856Z"
-    },
-    {
-      "id": 1780405589261,
-      "nome": "teste",
-      "sintoma": "dor_leve",
-      "temperatura": 39,
-      "alergia": "testger",
-      "observacao": "tewwetewst",
-      "risco": "vermelho",
-      "status": "aguardando_medico",
-      "createdAt": "2026-06-02T13:06:29.261Z"
-    },
-    {
-      "id": 1786023119653,
-      "nome": "maria",
-      "sintoma": "avc",
-      "temperatura": 4,
-      "alergia": "dipirona",
-      "observacao": "3 avc",
-      "risco": "vermelho",
-      "status": "aguardando_medico",
-      "createdAt": "2026-08-06T13:31:59.653Z"
-    },
-    {
-      "id": 1786023126819,
-      "nome": "maria",
-      "sintoma": "avc",
-      "temperatura": 4,
-      "alergia": "dipirona",
-      "observacao": "3 avc",
-      "risco": "vermelho",
-      "status": "aguardando_medico",
-      "createdAt": "2026-08-06T13:32:06.819Z"
-    },
-    {
-      "id": 1786111154820,
-      "nome": "",
-      "sintoma": "",
-      "temperatura": 0,
-      "alergia": "",
-      "observacao": "",
+      "temperatura": 36.8,
+      "alergia": "Nenhuma",
+      "observacao": "Dor leve no joelho direito após esforço físico.",
       "risco": "verde",
       "status": "aguardando_medico",
-      "createdAt": "2026-08-07T13:59:14.820Z"
-    },
-    {
-      "id": 1786370495458,
-      "nome": "",
-      "sintoma": "coriza",
-      "temperatura": 66,
-      "alergia": "8yo",
-      "observacao": "665",
-      "risco": "vermelho",
-      "status": "aguardando_medico",
-      "createdAt": "2026-08-10T14:01:35.458Z"
-    },
-    {
-      "id": 1786717735208,
-      "nome": "sfffd",
-      "sintoma": "desmaio",
-      "temperatura": 324,
-      "alergia": "erdfe",
-      "observacao": "        sdf",
-      "risco": "vermelho",
-      "status": "aguardando_medico",
-      "createdAt": "2026-08-14T14:28:55.208Z"
+      "createdAt": "2026-08-13T19:15:00.000Z"
     }
   ],
   "consultas": [
     {
-      "id": 1776857474039,
-      "paciente": "",
-      "diagnostico": "",
-      "medicacao": "",
-      "obs": "",
-      "createdAt": "2026-04-22T11:31:14.039Z"
-    },
-    {
-      "id": 1776857595380,
-      "paciente": "Emily",
-      "diagnostico": "",
-      "medicacao": "",
-      "obs": "",
-      "createdAt": "2026-04-22T11:33:15.380Z"
-    },
-    {
-      "id": 1776865995021,
-      "paciente": "jesus",
-      "diagnostico": "curado",
-      "medicacao": "noboton",
-      "obs": "",
-      "createdAt": "2026-04-22T13:53:15.021Z"
-    },
-    {
-      "id": 1776869011320,
-      "paciente": "kinder ovo ",
-      "diagnostico": "teste",
-      "medicacao": "nubotom",
-      "obs": "flex ",
-      "createdAt": "2026-04-22T14:43:31.320Z"
-    },
-    {
-      "id": 1776872012556,
-      "paciente": "ENZO",
-      "diagnostico": "JA ERA ",
-      "medicacao": "NUBOTOM",
-      "obs": "",
-      "createdAt": "2026-04-22T15:33:32.556Z"
-    },
-    {
-      "id": 1778767388545,
-      "paciente": "yan",
-      "diagnostico": "test",
-      "medicacao": "test",
-      "obs": "teste",
-      "createdAt": "2026-05-14T14:03:08.545Z"
-    },
-    {
-      "id": 1778768285274,
-      "paciente": "teste8",
-      "diagnostico": "trste",
-      "medicacao": "tetetet",
-      "obs": "etetetete",
-      "createdAt": "2026-05-14T14:18:05.274Z"
-    },
-    {
-      "id": 1778769363544,
-      "paciente": "teste8",
-      "diagnostico": "",
-      "medicacao": "",
-      "obs": "",
-      "createdAt": "2026-05-14T14:36:03.544Z"
-    },
-    {
-      "id": 1780917834569,
-      "paciente": "teste",
-      "diagnostico": "etgw",
-      "medicacao": "wetwert",
-      "obs": "wetewt",
-      "createdAt": "2026-06-08T11:23:54.569Z"
-    },
-    {
-      "id": 1781007572717,
-      "paciente": "",
-      "diagnostico": "",
-      "medicacao": "",
-      "obs": "",
-      "createdAt": "2026-06-09T12:19:32.717Z"
-    },
-    {
-      "id": 1781007577323,
-      "paciente": "",
-      "diagnostico": "",
-      "medicacao": "",
-      "obs": "",
-      "createdAt": "2026-06-09T12:19:37.323Z"
-    },
-    {
-      "id": 1781007795864,
-      "paciente": "adriana ",
-      "diagnostico": "teste",
-      "medicacao": "Soro fisiológico",
-      "obs": "teste",
-      "createdAt": "2026-06-09T12:23:15.864Z"
-    },
-    {
-      "id": 1781007896055,
-      "paciente": "kinder ovo ",
-      "diagnostico": "tste",
-      "medicacao": "Omeprazol",
-      "obs": "teste",
-      "createdAt": "2026-06-09T12:24:56.055Z"
-    },
-    {
-      "id": 1781007993318,
-      "paciente": "testee444",
-      "diagnostico": "ewrwewer",
-      "medicacao": "Amoxicilina",
-      "obs": "gergefregreggerg",
-      "createdAt": "2026-06-09T12:26:33.318Z"
-    },
-    {
-      "id": 1781009371706,
-      "paciente": "Emily",
-      "diagnostico": "dfhdfhfhsf",
-      "medicacao": "Amoxicilina",
-      "obs": "dfhdfhdfhdfs",
-      "createdAt": "2026-06-09T12:49:31.706Z"
-    },
-    {
-      "id": 1781010710968,
-      "paciente": "test",
-      "diagnostico": "twetewtwetwete",
-      "medicacao": "Amoxicilina",
-      "obs": "wetwetewtewt",
-      "createdAt": "2026-06-09T13:11:50.968Z"
-    },
-    {
-      "id": 1781016210683,
-      "paciente": "Emily",
-      "diagnostico": "hghtshr",
-      "medicacao": "Omeprazol",
-      "obs": "rththr",
-      "createdAt": "2026-06-09T14:43:30.683Z"
-    },
-    {
-      "id": 1786111202964,
-      "paciente": "jesus",
-      "diagnostico": "gripe",
+      "id": 1700000000201,
+      "paciente": "Ana Maria Silva",
+      "diagnostico": "Infecção Viral das Vias Aéreas / Síndrome Gripal",
       "medicacao": "Paracetamol",
-      "obs": "hiah",
-      "createdAt": "2026-08-07T14:00:02.964Z"
-    },
-    {
-      "id": 1786717789120,
-      "paciente": "test",
-      "diagnostico": "3erwq",
-      "medicacao": "Dipirona",
-      "obs": "wqe",
-      "createdAt": "2026-08-14T14:29:49.120Z"
+      "obs": "Repouso por 3 dias, hidratação abundante. Evitar Dipirona devido a alergia.",
+      "createdAt": "2026-08-13T19:25:00.000Z"
     }
   ],
-  "historicoTV": [
-    {
-      "id": 1793804804598,
-      "localTipo": "GUICHÊ",
-      "localNumero": "01",
-      "paciente": "enzo",
-      "criadaEm": "2026-11-04T15:06:44.598Z"
-    },
-    {
-      "id": 1793804800038,
-      "localTipo": "GUICHÊ",
-      "localNumero": "01",
-      "paciente": "",
-      "criadaEm": "2026-11-04T15:06:40.038Z"
-    },
-    {
-      "id": 1793804622215,
-      "localTipo": "GUICHÊ",
-      "localNumero": "01",
-      "paciente": "jesus",
-      "criadaEm": "2026-11-04T15:03:42.215Z"
-    },
-    {
-      "id": 1793804610927,
-      "localTipo": "GUICHÊ",
-      "localNumero": "01",
-      "paciente": "",
-      "criadaEm": "2026-11-04T15:03:30.927Z"
-    },
-    {
-      "id": 1792596092726,
-      "localTipo": "GUICHÊ",
-      "localNumero": "01",
-      "paciente": "enzo",
-      "criadaEm": "2026-10-21T15:21:32.726Z"
-    },
-    {
-      "id": 1787316048867,
-      "localTipo": "GUICHÊ",
-      "localNumero": "01",
-      "paciente": "jesus",
-      "criadaEm": "2026-08-21T12:40:48.867Z"
-    },
-    {
-      "id": 1787315899935,
-      "localTipo": "GUICHÊ",
-      "localNumero": "01",
-      "paciente": "pedro",
-      "criadaEm": "2026-08-21T12:38:19.935Z"
-    },
-    {
-      "id": 1787315882982,
-      "localTipo": "GUICHÊ",
-      "localNumero": "01",
-      "paciente": "",
-      "criadaEm": "2026-08-21T12:38:02.982Z"
-    }
-  ],
-  "tv": {
-    "id": 1793804804598,
-    "localTipo": "GUICHÊ",
+  "tv_chamada": {
+    "id": "1793201694822",
+    "localTipo": "CONSULTÓRIO",
     "localNumero": "01",
-    "paciente": "enzo",
-    "criadaEm": "2026-11-04T15:06:44.598Z"
-  }
+    "paciente": "João Pedro Souza",
+    "hora": "12:34"
+  },
+  "tv_historico": [
+    {
+      "id": "1793201694822",
+      "localTipo": "CONSULTÓRIO",
+      "localNumero": "01",
+      "paciente": "João Pedro Souza",
+      "hora": "12:34"
+    },
+    {
+      "id": "1793201692719",
+      "localTipo": "CONSULTÓRIO",
+      "localNumero": "01",
+      "paciente": "Ana Maria Silva",
+      "hora": "12:34"
+    },
+    {
+      "id": "1700000000301",
+      "localTipo": "GUICHÊ",
+      "localNumero": "01",
+      "paciente": "Carlos Eduardo Santos",
+      "hora": "19:15"
+    },
+    {
+      "id": "1700000000300",
+      "localTipo": "CONSULTÓRIO",
+      "localNumero": "01",
+      "paciente": "Ana Maria Silva",
+      "hora": "19:10"
+    }
+  ]
 }
