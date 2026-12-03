@@ -285,9 +285,7 @@ app.post("/tv/limpar", (req, res) => {
     res.json({ sucesso: true });
 });
 
-app.listen(3000, () => {
-    console.log("🏥 Hospital Pro: http://localhost:3000");
-    console.log("🏥 HOSPITAL PRO - SERVIDOR CORRETO INICIADO");
-    console.log("📡 Porta: 3000");
-    console.log("👥 Rota de usuários: GET /usuarios");
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => {
+  console.log(`🏥 Hospital Pro rodando em: http://localhost:${PORT}`);
 });
